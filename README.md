@@ -72,6 +72,22 @@ Frontend will be available at `http://localhost:5173`
 - Frontend development server: `http://localhost:5173`
 - Database: PostgreSQL on `localhost:5432`
 
+## Testing
+
+### Backend Tests
+```bash
+cd backend
+pytest tests/ -v
+```
+
+### Frontend Tests
+```bash
+cd frontend
+npm run test
+# or with UI
+npm run test:ui
+```
+
 ## Environment Variables
 
 Backend uses `.env` file with variables from `.env.example`:
