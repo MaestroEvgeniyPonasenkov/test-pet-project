@@ -47,6 +47,9 @@ cp .env.example .env
 alembic revision --autogenerate -m "create users"
 alembic upgrade head
 
+# Seed database with sample users (optional)
+python scripts/seed_users.py
+
 # Start the server
 uvicorn app.main:app --reload --port 8000
 ```
