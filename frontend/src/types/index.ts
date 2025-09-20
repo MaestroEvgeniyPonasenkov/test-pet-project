@@ -1,10 +1,15 @@
-export interface Item {
+export interface User {
   id: number
   name: string
-  description: string
+  email: string
+  created_at: string
 }
 
-export interface HealthResponse {
-  status: string
-  message: string
+export interface UserCreate {
+  name: string
+  email: string
+}
+
+export interface ApiError {
+  detail: string
 }

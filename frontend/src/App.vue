@@ -1,17 +1,22 @@
 <template>
-  <div id="app">
-    <nav class="bg-blue-600 text-white p-4">
-      <div class="container mx-auto flex justify-between items-center">
-        <h1 class="text-xl font-bold">Pet Project</h1>
-        <div class="space-x-4">
-          <router-link to="/" class="hover:text-blue-200">Home</router-link>
-          <router-link to="/items" class="hover:text-blue-200"
-            >Items</router-link
-          >
+  <div id="app" class="min-h-screen bg-gray-50">
+    <header class="bg-white shadow-sm border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6">
+          <h1 class="text-3xl font-bold text-gray-900">Pet Project</h1>
+          <nav class="flex space-x-8">
+            <router-link
+              to="/"
+              class="text-gray-500 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium"
+            >
+              Users
+            </router-link>
+          </nav>
         </div>
       </div>
-    </nav>
-    <main class="container mx-auto p-4">
+    </header>
+
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
       <router-view />
     </main>
   </div>
