@@ -67,7 +67,6 @@ const emit = defineEmits<{
 }>()
 
 const usersStore = useUsersStore()
-const { createUser } = usersStore
 
 const form = reactive<UserCreate>({
   name: '',
@@ -112,7 +111,7 @@ const handleSubmit = async () => {
   successMessage.value = ''
 
   try {
-    await createUser({ ...form })
+    await usersStore.createUser({ ...form })
     form.name = ''
     form.email = ''
     successMessage.value = 'User created successfully!'

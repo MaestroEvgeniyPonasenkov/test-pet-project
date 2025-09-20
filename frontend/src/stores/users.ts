@@ -13,8 +13,11 @@ export const useUsersStore = defineStore('users', () => {
     error.value = null
 
     try {
+      console.log('Fetching users...')
       const response = await http.get('/users')
+      console.log('Users response:', response.data)
       users.value = response.data
+      console.log('Users in store:', users.value)
     } catch (err: any) {
       error.value = err.response?.data?.detail || 'Failed to fetch users'
       console.error('Error fetching users:', err)

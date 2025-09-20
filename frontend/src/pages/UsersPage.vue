@@ -12,7 +12,7 @@
       <div class="px-4 py-5 sm:p-6">
         <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Users List</h3>
 
-        <div v-if="loading" class="text-center py-8">
+        <div v-if="usersStore.loading" class="text-center py-8">
           <div
             class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"
           ></div>
@@ -20,14 +20,18 @@
         </div>
 
         <div
-          v-else-if="error"
+          v-else-if="usersStore.error"
           class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4"
         >
-          {{ error }}
+          {{ usersStore.error }}
         </div>
 
         <div v-else>
-          <UserTable :users="users" @user-deleted="handleUserDeleted" :loading="loading" />
+          <UserTable
+            :users="usersStore.users"
+            @user-deleted="handleUserDeleted"
+            :loading="usersStore.loading"
+          />
         </div>
       </div>
     </div>
@@ -41,17 +45,16 @@ import UserForm from '@/components/UserForm.vue'
 import UserTable from '@/components/UserTable.vue'
 
 const usersStore = useUsersStore()
-const { users, loading, error, fetchUsers } = usersStore
 
 onMounted(() => {
-  fetchUsers()
+  usersStore.fetchUsers()
 })
 
 const handleUserCreated = () => {
-  fetchUsers()
+  usersStore.fetchUsers()
 }
 
 const handleUserDeleted = () => {
-  fetchUsers()
+  usersStore.fetchUsers()
 }
 </script>

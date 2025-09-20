@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
-from app.db.base import Base
-from app.models.user import User
-from app.db.session import SessionLocal, engine
 from sqlalchemy.orm import Session
+from app.db.session import SessionLocal, engine
+from app.models.user import User
+from app.db.base import Base
 import sys
 from pathlib import Path
 
