@@ -66,6 +66,59 @@ npm run dev
 
 Frontend will be available at `http://localhost:5173`
 
+## Быстрый старт
+
+### Вариант 1: Пошагово
+1. **Запуск базы данных:**
+   ```bash
+   docker-compose up -d
+   ```
+
+2. **Запуск бэкенда:**
+   ```bash
+   cd backend
+   cp .env.example .env
+   alembic upgrade head
+   uvicorn app.main:app --reload --port 8000
+   ```
+
+3. **Запуск фронтенда:**
+   ```bash
+   cd frontend
+   npm i
+   npm run dev
+   ```
+
+### Вариант 2: Make команды
+```bash
+# Запуск всех сервисов
+make dev
+
+# Или по отдельности
+make database    # Запуск PostgreSQL
+make backend     # Запуск бэкенда
+make frontend    # Запуск фронтенда
+make migrate     # Миграции БД
+make seed        # Заполнение тестовыми данными
+make test        # Запуск всех тестов
+```
+
+### Полезные команды
+```bash
+# Backend
+cd backend
+python scripts/migrate.py    # Миграции
+python scripts/seed.py       # Заполнение данными
+pytest tests/ -v            # Тесты
+
+# Frontend  
+cd frontend
+npm run dev                 # Разработка
+npm run build              # Сборка
+npm run preview            # Превью сборки
+npm run test               # Тесты
+```
+
 ## Development
 
 - Backend API documentation: `http://localhost:8000/docs`
